@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>点亮属于你的圣诞树 · 实时演示</title>
+<title>荣荣的圣诞树</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#eef1f4;background:#040a12;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;overflow:hidden}
 main{width:min(100vw,177.7778vh);width:min(100vw,177.7778dvh);aspect-ratio:16/9;position:relative}
@@ -9,7 +9,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 #status{position:fixed;max-width:86vw;color:#e7cfb1;padding:1em;text-align:center}
 </style></head><body>
 <main id="stage" aria-label="四次拾色、穿树、烟花与银河"></main>
-<p id="status" role="status">正在准备光粒子。若画面未出现，请用支持 WebGL 的电脑浏览器打开。</p>
+<p id="status" role="status">小宝宝，如果打不开就用电脑或者微信端打开。</p>
 <script>
 'use strict';
 
@@ -4687,18 +4687,18 @@ function drawGatheredStars(ctx,b,s,seeds) {
     return stars;
   })();
   function drawFinalGreeting(t) {
-    const opacity=S(20.72,21.42,t);
+    const opacity=S(20.15,20.85,t);
     if(opacity<=0)return;
     ctx.save();ctx.scale(r,r);ctx.globalCompositeOperation='lighter';
     for(const star of greetingStars){
-      const twinkle=.58+.42*(.5+.5*sin(t*star.speed+star.phase));
-      const scatter=(1-opacity)*17;
+      const twinkle=.76+.24*(.5+.5*sin(t*star.speed+star.phase));
+      const scatter=(1-opacity)*9;
       const x=star.x+cos(star.phase+t*.31)*scatter;
       const y=star.y+sin(star.phase*1.7+t*.27)*scatter*.62;
       const light=opacity*twinkle;
-      glow(ctx,x,y,star.size*2.5,star.size*2.5,star.color,light*.13);
-      mote(ctx,x,y,star.size*1.45,star.color,light);
-      if(star.sparkle)glint(ctx,x,y,star.size*2.3,star.color,light*.82,star.phase);
+      glow(ctx,x,y,star.size*3.1,star.size*3.1,star.color,light*.19);
+      mote(ctx,x,y,star.size*1.75,star.color,light);
+      if(star.sparkle)glint(ctx,x,y,star.size*2.7,star.color,light*.92,star.phase);
     }
     ctx.restore();
   }
@@ -4752,7 +4752,7 @@ function drawGatheredStars(ctx,b,s,seeds) {
 
 </script>
 <script>
-// A browser-only player for the 650-frame camera track. No camera, server or media files required.
+// A browser-only player for the camera track. No camera, server or media files required.
 (()=>{
   'use strict';
   const $=id=>document.getElementById(id),stage=$('stage');
@@ -4768,13 +4768,13 @@ function drawGatheredStars(ctx,b,s,seeds) {
   }
   function loop(now){
     if(!playing)return;
-    const f=Math.max(0,Math.min(649,Math.floor((now-start)*.03)));
+    const f=Math.max(0,Math.min(664,Math.floor((now-start)*.03)));
     if(f!==index)paint(f);
-    if(f===649)stop();else raf=requestAnimationFrame(loop);
+    if(f===664)stop();else raf=requestAnimationFrame(loop);
   }
   function play(){
     if(playing)return;
-    if(index>=649)paint(0,true);
+    if(index>=664)paint(0,true);
     playing=true;start=performance.now()-index*(1000/30);
     raf=requestAnimationFrame(loop);
   }
